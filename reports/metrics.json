@@ -1,0 +1,7 @@
+{
+  "status": "code_ready_dataset_required",
+  "dataset": "E-commerce review dataset",
+  "expected_columns": ["review_text", "rating"],
+  "target_segments": ["Advocate", "Passive", "Detractor"],
+  "note": "Run src/train_sentiment_segments.py with the dataset locally to generate final metrics."
+}
