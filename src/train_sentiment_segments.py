@@ -45,12 +45,14 @@ def main():
     df["text_clean"] = df["review_text"].map(clean_text)
     df["segment"] = df["rating"].astype(float).map(rating_to_segment)
 
+    test_rows = max(1, int(round(len(df) * 0.2)))
+    can_stratify = df["segment"].value_counts().min() > 1 and test_rows >= df["segment"].nunique()
     x_train, x_test, y_train, y_test = train_test_split(
         df["text_clean"],
         df["segment"],
         test_size=0.2,
         random_state=42,
-        stratify=df["segment"],
+        stratify=df["segment"] if can_stratify else None,
     )
 
     model = Pipeline([

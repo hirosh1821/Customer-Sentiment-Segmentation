@@ -30,6 +30,7 @@ data/reviews.csv
 ```bash
 pip install -r requirements.txt
 python src/train_sentiment_segments.py --input data/reviews.csv --output reports/metrics.json
+python src/predict_segment.py --text "Excellent quality and fast delivery"
 ```
 
 ## Segment logic
